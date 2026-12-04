@@ -1,0 +1,20 @@
+{
+  "request": "Show Atlas Mini receiving an inspection probe beside a workbench.",
+  "brief": {
+    "model": "Atlas Mini",
+    "criteria": [
+      {"id": "grip_point", "required": "visible", "revision": "Lower the camera so the transfer point is visible."},
+      {"id": "wrist_housing", "required": "matches_reference", "revision": "Restore the reference wrist housing."}
+    ]
+  },
+  "source": {"id": "atlas-mini-record", "model": "Atlas Mini", "claims": ["Probe handling in a workbench scene"]},
+  "reference": {"id": "atlas-mini-reference", "source_id": "atlas-mini-record", "constraint": "wrist geometry and surface finish"},
+  "candidates": [
+    {"version": "v1", "reference_id": "atlas-mini-reference", "claim": "Probe handling in a workbench scene", "shot": "Wide three-quarter view of the handoff."},
+    {"version": "v2", "reference_id": "atlas-mini-reference", "claim": "Probe handling in a workbench scene", "shot": "Lower the camera and keep the workbench in frame."}
+  ],
+  "observations": {
+    "v1": {"grip_point": "occluded", "wrist_housing": "matches_reference"},
+    "v2": {"grip_point": "visible", "wrist_housing": "matches_reference"}
+  }
+}
